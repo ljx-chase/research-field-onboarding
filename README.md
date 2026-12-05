@@ -18,12 +18,13 @@
 > its prerequisites you already have, teaches one step per turn, and never names
 > a paper it hasn't checked.
 
-🆕 **New in v1.9** — fewer questions up front, and one part of the field per
-turn. The opening turn asks only which prerequisites you have and what you want,
-in one go, and takes those prerequisites from the field's own textbook or
-review. After the motivation and vocabulary, each part of the field gets a turn
-of its own, and a part you got wrong stays marked shaky until you get it right.
-Say "derivation first" or "show the map" whenever you like.
+🆕 **New in v1.10** — checks that actually test the step you just read. Each
+step now ends with a short question set, usually four or five, covering the
+basics, the principle and one extension to a new case. Every question is written
+from a sentence of that step, so a question that would fit after any other step
+is rejected. The set shrinks for a light step or a re-check and grows for a core
+one, and only what you missed is re-taught. Say "fewer questions" whenever you
+like.
 [Jump to the ladder](#the-ladder).
 
 If it helps you, a ⭐ makes it easier for other people to find. Watch the repo
@@ -145,7 +146,7 @@ Twelve rules. Full text in
 2. Anything marked *used it* is an anchor and never gets explained again.
 3. Separate style from level; plain language must keep the real science.
 4. One step per turn: motivation, vocabulary, one part of the field at a time, frontier.
-5. End each rung with a question the rung itself answers, not "make sense?".
+5. End each step with 4–5 questions the step itself answers (basics, principle, extension), not "make sense?".
 6. Say where the analogy breaks, every time you use one.
 7. State which sign, unit or normalization convention you are using.
 8. Verified with a DOI, or labelled "from memory, unverified". No third option.
@@ -275,6 +276,12 @@ it hands-on turns the practice half of each part into a procedure. At the end th
 map with each part's state, the glossary, the reading path, the field's open
 questions, and the prerequisites you still have not covered.
 
+Every step ends with a **checkpoint question set**: usually four or five
+questions across foundation, principle and extension, fewer for a light step or
+a re-check and more for a core one. Each question comes from one sentence of the
+step just taught. A part whose principle questions you miss stays `shaky`, and
+only the missed points are re-taught before anything that depends on it.
+
 For supplied text it switches to **Decode mode** instead, separating **source
 claim**, **background**, **inference**, and **critique** so you can see which is
 which.
@@ -376,7 +383,8 @@ research-field-onboarding/
 - Separate source claims, background knowledge, inference, and critique.
 - Never invent a reference. Verified or labelled unverified, with no third
   option.
-- Use diagnostic checkpoints instead of generic comprehension questions.
+- End each step with a question set tied to what it taught, sized to the step,
+  never a generic comprehension question.
 - Close with something the user keeps.
 - Degrade gracefully when an agent lacks browsing, file access, or
   interactivity.
