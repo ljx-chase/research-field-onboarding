@@ -4,7 +4,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"/></a>
-<img src="https://img.shields.io/badge/version-v1.9.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/version-v1.10.0-blue?style=flat-square" alt="Version"/>
 <a href="https://github.com/ljx-chase/research-field-onboarding/stargazers"><img src="https://img.shields.io/github/stars/ljx-chase/research-field-onboarding?style=flat-square&color=yellow" alt="Stars"/></a>
 <img src="https://img.shields.io/github/last-commit/ljx-chase/research-field-onboarding/main?style=flat-square" alt="Last Commit"/>
 </p>
@@ -170,10 +170,10 @@ mechanisms, assumptions, and equations stay. The opening questions fit in one
 control where the host has one, or one line of numbers where it does not.
 
 **3. It teaches one step at a time.** Motivation and vocabulary once, then each
-part of the field in its own turn, then the frontier. Each step ends with a real
-diagnostic — a
-prediction, a restatement, a forced choice — not "does that make sense?", which
-always gets a yes. Wrong answers get a different explanation, not a louder one.
+part of the field in its own turn, then the frontier. Each step ends with a short
+question set — usually four or five, across foundation, principle and extension,
+each tied to a sentence just taught — not "does that make sense?", which always
+gets a yes. Wrong answers get a different explanation, not a louder one.
 
 **4. It will not invent a reference.** Reading paths are where models fabricate,
 and a plausible title with a plausible year costs you an afternoon. Every named
@@ -356,7 +356,7 @@ research-field-onboarding/
         ├── field-map.md        # map vs path, node states, resuming
         ├── unsettled-fields.md # grounded mode, and when to refuse
         ├── citations.md        # the verified / unverified rule
-        ├── checkpoints.md      # question types and branching
+        ├── checkpoints.md      # question sets: layers, sizing, grading
         ├── decode-mode.md      # handling supplied text
         ├── state-runtime.md    # capability gate and internal state workflow
         ├── anti-patterns.md    # ways this has failed
@@ -382,6 +382,30 @@ research-field-onboarding/
   interactivity.
 
 ## Changelog
+
+### v1.10.0
+
+Answers feedback that checkpoint questions were good but too few, and that some
+did not test the turn they followed.
+
+- **A question set, not a question.** A checkpoint is now a set of 4 to 5
+  questions by default, spread across three layers: foundation (vocabulary
+  used, not recited), principle (why the mechanism works), and extension (the
+  principle applied to a case the turn did not work through).
+- **The size moves with the turn.** Two or three for Rung 1, a light node, or a
+  re-check of a `shaky` node; five or six for a core-framework node; fewer and
+  harder after two clean passes. Never more than the turn's key claims, so no
+  claim is tested twice.
+- **Every question is tied to the turn.** Questions are written from a list of
+  the claims just taught, one claim each. Besides the existing anchor test, a
+  swap test rejects any question that would fit after a different rung, and
+  wrong options must come from the misconception the turn corrected.
+- **Grading per question.** The node is `checked` when the principle items
+  pass; a missed extension item gets a worked answer but does not hold the node
+  back. On a `shaky` node only the missed claims are re-taught and re-checked.
+- `checkpoints.md` rewritten, Example 5 rewritten as a full set,
+  three anti-patterns added, P4 tightened, P28 and P29 added. `SKILL.md` stays
+  at 2,993 words.
 
 ### v1.9.0
 
