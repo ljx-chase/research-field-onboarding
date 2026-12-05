@@ -4,7 +4,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"/></a>
-<img src="https://img.shields.io/badge/version-v1.9.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/version-v1.10.0-blue?style=flat-square" alt="Version"/>
 <a href="https://github.com/ljx-chase/research-field-onboarding/stargazers"><img src="https://img.shields.io/github/stars/ljx-chase/research-field-onboarding?style=flat-square&color=yellow" alt="Stars"/></a>
 <img src="https://img.shields.io/github/last-commit/ljx-chase/research-field-onboarding/main?style=flat-square" alt="Last Commit"/>
 </p>
@@ -110,7 +110,7 @@ npx skills add ljx-chase/research-field-onboarding -g
 
 **2. 把讲解风格和技术层级分开。** 默认物理图像优先，说一声「图像与推导并重」或「先推导」就会切换。默认把你当作「有研究能力、但刚进入这个领域的人」：术语会拆开讲，机制、假设和公式都保留。开场的问题在有结构化选择工具的宿主里只占一个控件，没有时一行数字就能答完。
 
-**3. 一次只讲一步。** 动机和词汇各讲一次，然后领域的每个部分各占一轮，最后是前沿。每一步一轮，结尾出一道真的诊断题——预测、复述、或者二选一——而不是「听懂了吗」，那个问题永远得到「懂了」。答错了换个角度重讲，不是把同一段说得更大声。
+**3. 一次只讲一步。** 动机和词汇各讲一次，然后领域的每个部分各占一轮，最后是前沿。每一步一轮，结尾出一组诊断题——通常四到五道，覆盖基础、原理、拓展三层，每道都对应刚讲过的一句话——而不是「听懂了吗」，那个问题永远得到「懂了」。答错了换个角度重讲，不是把同一段说得更大声。
 
 **4. 它不会编文献。** 阅读路径是模型最容易凭空捏造的地方，一个标题合理、年份也合理的假文献，够你白找一下午。每一篇被点名的文献要么本轮检索验证过并给出 DOI 或 arXiv 号，要么明确标注 `from memory, unverified`。没有第三种，也绝不附上没有真正检索到的标识符。
 
@@ -237,7 +237,7 @@ research-field-onboarding/
         ├── field-map.md        # 地图与路径、节点状态、续学
         ├── unsettled-fields.md # grounded 模式，以及何时拒绝
         ├── citations.md        # 已验证 / 未核实规则
-        ├── checkpoints.md      # 检查点题型与分支
+        ├── checkpoints.md      # 检查点题组：分层、题量、批改
         ├── decode-mode.md      # 处理贴进来的文本
         ├── state-runtime.md    # 能力检查与内部状态流程
         ├── anti-patterns.md    # 这个 skill 曾经怎么坏掉
@@ -259,6 +259,16 @@ research-field-onboarding/
 - Agent 缺少联网、文件访问或交互能力时，优雅降级而不是失效。
 
 ## 更新记录
+
+### v1.10.0
+
+回应反馈：检查点的题出得不错，但数量偏少，而且有些题和刚讲的内容联系不紧，起不到检验理解的作用。
+
+- **一组题，而不是一道题。** 检查点默认 4 到 5 道题，分三层：基础（会用术语，而不是背定义）、原理（机制为什么成立）、拓展（把原理用到这一轮没讲过的新情形）。
+- **题量随内容动态变化。** 第一级（动机）、内容较少的节点、或 `shaky` 节点的复查出 2 到 3 道；核心框架节点出 5 到 6 道；连续两组全对之后减少题量、提高拓展题比例。题数不超过这一轮的关键论断数，同一论断不重复考。
+- **每道题都绑定这一轮。** 先列出刚讲的关键论断，每道题考其中一条。除了原有的锚点检验，新增「替换检验」：放到别的级或节点后面也说得通的题一律重写；选择题的错误选项必须来自这一轮纠正过的误解。
+- **逐题批改。** 原理题全对即标 `checked`；只错拓展题时给出完整解答但不阻塞节点。`shaky` 节点只重讲、复查答错的那几条。
+- 重写 `checkpoints.md` 和示例 5，新增三条 anti-pattern，收紧 P4，新增 P28、P29。`SKILL.md` 仍为 2,993 词。
 
 ### v1.9.0
 

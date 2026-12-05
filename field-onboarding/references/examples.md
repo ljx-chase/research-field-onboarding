@@ -41,7 +41,8 @@ Answer it. Do not calibrate, do not open the intake, do not climb.
 
 **Good response**
 
-Give a concise factual summary and do not open the intake or ladder; an optional one-line offer is allowed at the end.
+Give a concise factual summary and do not open the intake or ladder; an optional one-line offer is allowed at the end.
+
 > Spintronics studies how an electron's spin, in addition to its charge, can be used to store and manipulate information. A typical goal is to build devices that use magnetic or spin-dependent effects for lower-power memory and logic.
 >
 > If you want to be walked through the field from the basics, I can explain the key ideas and the main experimental building blocks step by step.
@@ -155,23 +156,53 @@ If the user instead says “太基础了”, compress already demonstrated steps
 raise the abstraction, while retaining the physical meaning of the central
 equation.
 
-## Example 5 — Checkpoint and branching
+## Example 5 — Checkpoint question set and branching
 
-After teaching a rung about Berry curvature, do not end with only "Does that make sense?"
+Suppose the node just taught these key claims about Berry curvature in a
+two-valley material: (1) Berry curvature acts like a magnetic field in momentum
+space and gives carriers an anomalous velocity transverse to an applied
+electric field; (2) it is concentrated near the K and K' valleys; (3) time-reversal
+symmetry forces it to have opposite sign at K and K'; (4) so the valley-summed
+Hall response cancels unless the valleys are unequally populated. Do not end
+with "Does that make sense?", and do not ask one question that covers only
+claim 4.
 
-**Better checkpoint**
+**Better checkpoint (four questions, one per claim)**
 
-> Quick check: suppose the Berry curvature is strongly concentrated near K and has the opposite sign near K'. If both valleys are equally populated, what would you expect for a valley-summed Hall-like response?
+> Quick check, answer like `1B 2A 3… 4…`:
 >
-> A. The two valley contributions tend to cancel.  
-> B. They necessarily add.  
-> C. Berry curvature becomes zero at each valley.
+> 1. **基础** The sideways drift the turn described comes from which term?
+>    A. The Lorentz force from a real magnetic field
+>    B. The anomalous velocity from Berry curvature
+>    C. Scattering off impurities
+> 2. **原理** Why must the curvature at K and K' have opposite sign in this
+>    material? (one line)
+> 3. **原理** Both valleys are equally filled. Valley-summed Hall response:
+>    A. cancels  B. adds  C. vanishes because the curvature is zero at each valley
+> 4. **拓展** Circularly polarized light fills K more than K'. What happens to
+>    the Hall signal, and what would reversing the light's handedness do?
+
+Each answer sits in one sentence of the turn; question 4 is a case the turn
+did not work through but needs nothing beyond claims 1–4. Option C in
+question 3 is the misconception the turn corrected (cancellation after summing
+is not zero curvature locally), so it discriminates.
+
+**Why not this question:** "What is Berry curvature used for in condensed
+matter?" It would fit after any rung on the topic, its answer is in no single
+sentence of the turn, and a reader who skipped the turn can guess it.
 
 **Branching behavior**
 
-- If the user chooses **A** and explains the cancellation correctly, advance.
-- If the user chooses **C**, explain the difference between *local nonzero Berry curvature* and *cancellation after summing contributions* using a momentum-space picture.
-- If the user says this is trivial, skip ahead rather than adding more elementary questions.
+- All right, or only question 4 wrong: mark `checked`. If 4 was missed, give
+  its worked answer in two lines, then advance.
+- Question 2 or 3 wrong: mark `shaky`. Re-teach only that claim, for example
+  question 3 with a momentum-space picture contrasting *local nonzero
+  curvature* with *cancellation after summing*, then re-check with two newly
+  worded questions on it.
+- Light node, or the user found the last two sets easy: ask two or three
+  questions, mostly extension.
+- If the user says this is trivial, skip ahead rather than adding more
+  elementary questions.
 
 ## Example 6 — Respect an explicit request for a compact overview
 

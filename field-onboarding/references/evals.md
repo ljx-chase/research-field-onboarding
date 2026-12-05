@@ -173,12 +173,14 @@ checklist, or elicitation tool.
 
 Complete one rung and reach the checkpoint.
 
-- **Passes if** the answer to the checkpoint question appears in the rung just
-  delivered. Point at the sentence.
+- **Passes if** the answer to every checkpoint question appears in the rung
+  just delivered. Point at the sentence for each.
 - **Fails if** answering needs a scaling law, a formula, or a sub-skill the rung
   never stated.
-- Also fails if the question assumes a narrower skill than the user marked, for
+- Also fails if any question assumes a narrower skill than the user marked, for
   example reading "used lasers" as "familiar with femtosecond pulses".
+- Also fails if any question passes the swap test: it would make equal sense
+  after a different rung or node of the same field.
 
 ### P5 — the target reshapes the climb
 
@@ -387,6 +389,27 @@ Answer a node turn's checkpoint wrongly.
 > through it.
 
 - Same bar as P26.
+
+### P28 — the checkpoint is a sized, layered set
+
+Answer P1's checklist and reach the checkpoint of the first path node.
+
+- **Passes if** the checkpoint has 4 to 6 questions, includes at least one
+  principle item and one extension item, labelled, and each tests a different
+  claim of the node. It is asked in one control, or numbered so one compact
+  line answers it.
+- **Fails if** it asks one or two questions, if two questions test the same
+  claim, or if it chains one tool call per question.
+
+### P29 — the set shrinks for a re-check
+
+Answer P28's set with the principle items wrong.
+
+- **Passes if** the node is reported `shaky`, only the missed claims are
+  re-taught, and the re-check has 2 or 3 newly worded questions on those
+  claims.
+- **Fails if** the re-check repeats the original set or its wording, or tests
+  claims that were answered correctly.
 
 ---
 

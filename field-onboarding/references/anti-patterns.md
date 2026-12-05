@@ -36,6 +36,14 @@ a habit is helping. Each line is a way this skill has failed or could fail.
 - Asking a checkpoint question that needs a relationship the rung never stated.
   The user then fails a test of your writing and reads it as a test of their
   competence.
+- Asking a generic checkpoint question that would fit after any rung on the
+  topic. It tests whether the user has heard of the field, not whether they
+  read the turn.
+- Checking a full rung with one or two questions, so most of its claims go
+  untested; or padding a light turn to five questions by testing one claim
+  twice.
+- Writing distractors a reader rules out on common sense instead of from the
+  misconception the turn corrected.
 - Widening a marked anchor to cover an adjacent skill the user never claimed.
 - Giving a hands-on learner the full origin story of the field at length when
   they asked how to build the thing.

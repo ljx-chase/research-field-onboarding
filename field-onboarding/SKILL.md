@@ -293,17 +293,19 @@ the glossary and the open prerequisites and skip the rest.
 
 ## Checkpoints
 
-End each rung and each node turn with a real diagnostic, never "make sense?",
-which always gets a yes. Scope it to what you just taught: you must be able to point at the sentence
-containing the answer, and a reader who marked exactly these prerequisites must
-be able to answer it. A wrong answer should reveal a hole in your explanation,
-not in their background. Then mark the node: `checked` on a correct answer,
-`shaky` on a wrong or partial one (re-teach it from a different angle before its
-dependents), `taught` if they skip the check. The session's last checkpoint
-tests structure, not recall: which node depends on which, or why one came first.
+End each rung and each node turn with a diagnostic question set, never "make
+sense?", which always gets a yes. Default 4 to 5 questions across foundation,
+principle and extension; fewer for a light turn or a re-check, more for a core
+node, never more than the turn's key claims. Write each from one claim you just
+taught: you must be able to point at the sentence containing the answer, a
+reader who marked exactly these prerequisites must be able to answer it, and it
+must not fit after any other rung. Mark the node `checked` when the principle
+items pass, `shaky` otherwise (re-teach only the missed claims, from a different
+angle), `taught` if they skip it. The last checkpoint tests structure: which
+node depends on which.
 
-Load [references/checkpoints.md](references/checkpoints.md) for the question
-types, how to branch on the answer, and what to do when the user skips it.
+Load [references/checkpoints.md](references/checkpoints.md) for sizing, the
+layers, grading, and skips.
 
 ## Decode mode
 
