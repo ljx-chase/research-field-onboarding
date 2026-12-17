@@ -31,6 +31,10 @@ any other step gets thrown out. Light steps and re-checks get fewer questions,
 core steps get more, and only what you missed is taught again. Say "fewer
 questions" if you want fewer. Details under [The ladder](#the-ladder).
 
+If it's useful, a ⭐ helps other people find it. Watch the repo if you want to
+know when the rules change, since a star won't tell you; the changelog has moved
+most weeks.
+
 ## Quick start
 
 Paste this into your agent, whichever one you use:
@@ -633,9 +637,6 @@ worth more to me than a star. Prerequisites that were wrong for your field, a
 checkpoint question you couldn't answer from the rung, a citation that turned
 out not to exist: all of it helps, and the eval set is there so that fixing one
 thing doesn't quietly break another.
-
-A star helps other people find the repo. Watching it tells you when the rules
-change, which a star doesn't; the changelog has moved most weeks.
 
 ## Citation
 
