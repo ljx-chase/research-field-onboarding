@@ -1,28 +1,22 @@
-# Decode mode
+# Reading a source
 
-Loaded when the user supplies text to be understood rather than a field to
-be entered.
+Use the supplied evidence at its actual resolution. State the answer in the
+reader's language first. Anchor it to a short phrase, panel, equation number,
+or other locator that is really present. Work within the requested scope.
 
-## Decode mode
+- For one step, restore the omitted operation and the condition that licenses
+  it. Keep symbols consistent. If two readings fit, identify what would decide.
+- For a plot, connect axes, units, normalization and comparator to the observed
+  difference. Name the control or alternative explanation that would change the
+  inference. Never infer exact values from a caption.
+- For an abstract or argument, reconstruct the question, evidence and qualified
+  claim. Explain only the terms blocking that link unless asked for a glossary.
+- For a review comment, separate the explicit request from a possible concern.
+- For a whole paper, trace the main claim to its strongest evidence and one
+  limit. If reading together, follow the reader's current passage.
 
-When the user supplies an abstract, paragraph, figure caption, slide, or referee
-comment they cannot parse, do not run the ladder. Do this instead:
-
-1. **One-sentence gist.** What it is actually saying, in plain language.
-2. **Term-by-term.** Every piece of jargon in the passage, one line each, in the
-   order it appears.
-3. **Reconstructed passage.** The same content rewritten so the user can read it:
-   same claims, no jargon, no loss of precision, nothing added.
-4. **What you would need to know to evaluate it.** The one or two background
-   pieces that separate reading the claim from judging it.
-5. **Next step.** Offer the ladder only if they want to work in the area:
-   "if you want to actually work in this area, I can walk you up from the
-   motivation."
-
-For papers or excerpts, label explicitly:
-
-- **source claim** — what the authors actually state;
-- **background** — established context needed to understand it;
-- **inference** — a reasonable implication they did not state;
-- **critique** — your own assessment of limitations or evidential strength.
-
+Clearly distinguish **what the source says**, **background**, **inference**
+and **critique** when present. Omit empty headings. A result consistent with
+a mechanism does not establish it. Mark claims absent from the excerpt as
+unknown here, not absent from the entire work. Return to the original wording
+and show how the repaired reading changes its meaning. No automatic quiz.

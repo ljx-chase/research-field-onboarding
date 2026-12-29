@@ -4,7 +4,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"/></a>
-<img src="https://img.shields.io/badge/version-v1.10.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/version-v1.11.0-blue?style=flat-square" alt="Version"/>
 <a href="https://github.com/ljx-chase/research-field-onboarding/stargazers"><img src="https://img.shields.io/github/stars/ljx-chase/research-field-onboarding?style=flat-square&color=yellow" alt="Stars"/></a>
 <img src="https://img.shields.io/github/last-commit/ljx-chase/research-field-onboarding/main?style=flat-square" alt="Last Commit"/>
 </p>
@@ -13,174 +13,34 @@
 
 </div>
 
-Ask an assistant about a field you don't know and it answers at the level of
-someone who already works in it. The answer is correct. You still can't use it.
-Which of its twelve terms were you supposed to know already? You can't tell, and
-asking again just gets you more terms.
+Field Onboarding helps researchers read unfamiliar papers, repair a missing step in a derivation, and enter a field from the knowledge they already have.
 
-Field Onboarding is an agent skill that changes the order. The agent first looks
-up the field's own structure. Then it asks which prerequisites you already have.
-It teaches one step per turn, and it never names a paper it hasn't checked.
-
-I use it on my own reading, mostly physics and machine learning. Most of the
-changelog comes from the places where it broke.
-
-**New in v1.10:** each step now ends with a set of questions. There are usually
-four or five: the basics, the principle, and one extension to a case the step
-didn't cover. Every question comes from a sentence in that step. A question that
-would fit after any other step gets thrown out. Light steps and re-checks get
-fewer questions, and core steps get more. Only what you missed is taught again.
-If you want fewer, say "fewer questions". Details under [The ladder](#the-ladder).
-
-If it's useful, a ⭐ helps other people find it. To hear when the rules change,
-watch the repo; a star won't tell you. The changelog has moved most weeks.
+**New in v1.11.0 — optional local learning memory.** Ask to enable learning memory on a client with Python and persistent files. In a new conversation, say “continue my last lesson” to pick up at the unresolved step. Everyday reading can proceed without a placement survey or quiz.
 
 ## Quick start
 
-Paste this into your agent, whichever one you use:
-
-```text
-Install the field-onboarding skill from
-https://github.com/ljx-chase/research-field-onboarding, following the
-installation section of the repo's AGENTS.md.
-```
-
-The agent finds its own skills directory. To install by hand, pick your
-platform below.
-
-**Claude Code.** One command:
-
-```bash
-npx skills add ljx-chase/research-field-onboarding -g
-```
-
-Or copy `field-onboarding/` into `~/.claude/skills/`. To use it in one project
-only, drop `-g`, or put it in that project's `.claude/skills/`.
-
-**Claude web, Desktop and Cowork** don't read `~/.claude/skills/`. Download
-`field-onboarding.zip` from
-[releases](https://github.com/ljx-chase/research-field-onboarding/releases).
-Then upload it in Customize > Skills. [TODO: the newest release carrying
-`field-onboarding.zip` is v1.9.0; attach a v1.10.0 zip.]
-
-**ChatGPT Skills.** Package `field-onboarding/` as the skill root. `SKILL.md`
-goes at the root, with `agents/openai.yaml` beside it. Then upload the package
-in the Skills tab.
-
-**Codex and other agents that read the repository.** Clone the repo into the
-workspace and leave `AGENTS.md` at the root. `AGENTS.md` tells the agent when to
-load the workflow.
-
-**Anything else.** Give the agent `field-onboarding/SKILL.md` as its instruction
-file.
-
-That's the whole setup. The repo ships a state script, but you never run it or
-edit its JSON. Agents with Python and file access use it in the background.
-Agents without them fall back to the plain prompt workflow.
-
-To check it loaded, try:
-
-```text
-I understand nonlinear optics but not topological photonics. Guide me into the field step by step.
-```
-
-The first reply should name the prerequisites and ask which ones you already
-have. If it opens with a paragraph of definitions, the skill didn't load.
+- **Codex** reads personal skills under `~/.agents/skills/` and project skills under `.agents/skills/`. Install one copy. Keep `field-onboarding` for existing mentions. For name-only discovery you can rename the folder and frontmatter name to `research-tutor-and-paper-reading` and use `$research-tutor-and-paper-reading` in `agents/openai.yaml`. See [OpenAI's skills guide](https://learn.chatgpt.com/docs/build-skills).
+- **Claude Code** can use `field-onboarding/` in `~/.claude/skills/` or a project's `.claude/skills/`.
+- **Clients accepting ZIP skills** can use a ZIP containing the single `field-onboarding/` folder. Check the host's format first. A local copy does not sync to web or mobile.
+- **Project instructions only** can use the body of [SKILL.md](field-onboarding/SKILL.md) and any available references. Conversation context suffices without file tools.
 
 ## How to invoke it
 
-There's no magic word. Triggering comes from the `description` in
-`field-onboarding/SKILL.md`. Anything that says *I don't know this field yet*
-should work. These phrasings are the most reliable:
-
-- `Guide me into <field> step by step.` or `I'm new to <field>, walk me through it.`
-- `I know <what you have> but not <field>.` This one works best. It hands the
-  agent an anchor, so the agent doesn't have to ask for one.
-- Paste an abstract, a figure caption or a referee comment, and ask what it's
-  saying.
-- `Give me a reading path into <field>.`
-- `That was too technical, start further back.`
-- `I need to build a <setup>, teach me what I need.` Your target changes what
-  every rung covers and how long it runs. It's worth saying up front.
-
-Chinese works the same way: `一步一步带我入门<领域>`、`这篇摘要看不懂`、`给我一条<领域>的阅读路径`。
-
-Prompts to copy:
-
-- `I am new to exciton-polaritons. Walk me through the field step by step.`
-- `I understand nonlinear optics but not topological photonics. Help me get oriented.`
-- `I cannot parse this abstract. Explain what it is actually saying.`
-- `Give me a reading path into chiral phonons.`
-- `一步一步带我入门拓扑光子学。`
-
-And one it should leave alone: `Quick one: what does MRO stand for in this
-field?` That should get a direct answer, plus at most a one-line offer. A
-prerequisite checklist here is a bug.
+Ask “I'm reading a paper. The caption says each trace was normalized to its own maximum. Both peaks are at 1. Were they originally equally high?” Check the skill trace if available. Selection varies by host and model. In Codex use `$` to select the installed name explicitly when needed.
 
 ## When it does not run
 
-It runs in these cases: you're new to a field; you can't parse a paper or
-abstract; you ask for a step-by-step walkthrough or a reading path; you say an
-explanation was too technical. Just naming an unfamiliar field is enough, even
-if you don't ask to be taught.
-
-It stays out of the way when:
-
-- the question is narrow and factual
-- you're a specialist asking inside your own field
-- you asked for a short answer
-- the task is translation, editing, formatting, debugging, or a search with a
-  known target
-- you're stuck mid-experiment and need the fix
-- you already declined the ladder earlier in the session
-
-The rule it applies is the **one-turn test**. If one turn can answer the
-question well, the agent just answers. After the answer, it offers the ladder
-once.
+Keep acronym lookups, short summaries, translation or editing alone, known-item searches, code fixes and routine expert calculations direct. For an ambiguous paste use the current task or clarify intent.
 
 ## Before and after
 
-### Without it
-
-> **You:** Explain attention in transformers.
+> **Reader** Both peaks are 1. Were they originally equally high?
 >
-> **Assistant:** Transformers replace recurrence with self-attention, projecting each token into query, key and value vectors, scoring them by dot product, normalizing with softmax, then concatenating multiple heads through a residual connection into a feed-forward block with layer norm and positional encoding.
+> **Short answer** You can't tell because of normalization.
 >
-> **You:** Which of those am I supposed to already know?
->
-> **Assistant:** Self-attention maps each token to three learned projections, then takes a similarity-weighted sum over the sequence.
+> **Guided reading** Look at *its own*. Original peaks of 20 and 100 become 20/20 and 100/100. Both equal 1. Dividing both by 100 instead would give 0.2 and 1. You can compare shapes here. To recover heights, find the two scale factors or original data.
 
-### With it
-
-> **You:** Explain attention in transformers.
->
-> **Assistant:** Before we start: the shortest bridge from what you already know. Mark each one.
->
-> - **Matrix multiplication and dot products**: attention is a stack of matrix operations
-> - **Softmax and probability normalization**: this is where the attention weights come from
-> - **Embeddings and sequence representation**: how text becomes vectors the model can work on
->
-> `used it` / `learned it` / `new`
->
-> And what is it for: **a** read a paper / **b** follow talks / **c** build one /
-> **d** judge whether it fits your work? A reply like `1 used, 2 new, 3 learned, a`
-> is enough.
-
-Twelve terms, and it asks about three of them. Then it teaches from where you
-actually are, one step per turn.
-
-The model doesn't know too little. The problem is that nobody asked what you
-know before it picked a starting point.
-
-That's also why this isn't a knowledge base. It carries no field summaries. A
-field-specific corpus goes stale the moment it's written, and doing five fields
-well would quietly make every other field worse. What it carries instead is one
-habit: **locate the reader first, then teach upward from there, one step at a
-time**. The model lacks that habit by default, even when it knows the physics.
-
-<p align="center">
-  <img src="demo.gif" width="900" alt="Asking about second harmonic generation: the skill lists four prerequisites and asks which ones you have used, then teaches one rung and ends with a check question."/>
-</p>
+“Still lost” changes representation at the same point. “Keep the math, derivation first” changes the order. See [examples and counterexamples](field-onboarding/references/examples.md).
 
 ## Who this is for
 
@@ -201,143 +61,25 @@ It's deliberately less useful in two cases: you're a specialist asking inside
 your own field, or you want a one-line factual answer. Then it gets out of the
 way (see [When it does not run](#when-it-does-not-run)).
 
-## Pick how it explains
-
-Same content, different order. The default is physical picture first. Say
-"balanced" or "derivation first" at any point, and the next turn switches.
-
-- Physical picture first (default): intuition, geometry, limiting cases and
-  concrete phenomena come first. Then the equations, with every term
-  interpreted.
-- Balanced: intuition and formalism move forward together.
-- Derivation first: definitions, assumptions and the mathematical steps come
-  first. The physical interpretation follows.
-
-None of these is an easier mode. All three explain the jargon. All three keep
-the equations, assumptions, scales and limitations.
-
-These styles only apply inside the teaching ladder. You may want one register
-for every answer in ordinary research discussion, onboarding or not. For that,
-see [pick-your-professor](https://github.com/ljx-chase/pick-your-professor).
-
-## The rules
-
-Twelve of them. Full text in [SKILL.md](field-onboarding/SKILL.md).
-
-1. Name the prerequisites from the field's own structure. Don't ask "what's your background".
-2. Anything marked *used it* is an anchor and never gets explained again.
-3. Separate style from level. Plain language must keep the real science.
-4. One step per turn: motivation, vocabulary, one part of the field at a time, frontier.
-5. End each step with 4–5 questions the step itself answers (basics, principle, extension), not "make sense?".
-6. Say where the analogy breaks, every time you use one. An analogy the reader over-trusts is worse than none.
-7. State which sign, unit or normalization convention you are using.
-8. Verified with a DOI, or labelled "from memory, unverified". No third option.
-9. Say whether the field is settled before teaching it as if it were.
-10. Answer short questions short. Offer the ladder once, then drop it.
-11. Take the field's structure from a textbook, review or syllabus. Don't invent it.
-12. Name what was left out, and what each skipped part is for.
-
-## What it does differently
-
-It names your gaps for you. Asking "what's your background?" doesn't work,
-because you can't audit a gap you can't see. The agent looks up the field's
-structure and takes the three upstream frameworks the field assumes. It glosses
-each one in a clause and asks you to mark them *used it*, *learned it* or *new*.
-
-Then it acts on the marks. Anchors are never taught again. Anything it won't
-cover is declared a black box. A gap that later material rests on gets built
-first.
-
-Teaching style and technical level are separate settings. By default it treats
-you as a capable researcher who is new to this particular field. Jargon gets
-unpacked. Mechanisms, assumptions and equations stay. The opening questions fit
-in one control if the host has one. If not, one line of numbers answers them.
-
-Motivation and vocabulary are taught once. After that, each part of the field
-gets its own turn, and the frontier comes last. A turn never ends on "does that
-make sense?", because that always gets a yes. It ends on a question set tied to
-what it just taught. If you answer wrong, you get a different explanation, not
-the same one louder.
-
-Reading paths are where models fabricate. A plausible title with a plausible
-year can cost you an afternoon. So every work the agent names is one of two
-things: verified in the session with a DOI or arXiv ID, or labelled
-`from memory, unverified`. It never attaches an identifier it didn't retrieve.
-
-A narrow factual question gets a narrow factual answer. The ladder is offered
-once, in one line. If you don't take it, it's dropped. Agents without browsing,
-file access or interactive controls still run the workflow. The sections below
-describe the fallbacks.
-
 ## The ladder
 
-| Rung | What it delivers |
-| --- | --- |
-| 0. Calibrate | One search for the field's structure, three prerequisites taken from it and marked, your target |
-| 1. Why the field exists | The problem it was invented for, and what was inadequate before |
-| 2. Vocabulary map | The 5–10 terms you need to read the literature, with symbols, home-field analogues, and false friends |
-| 3–4. One turn per part of the field | For each part on your path: its core framework, motivated rather than asserted with one worked case, and how people actually do it |
-| 5. Frontier and entry points | What is unresolved, and a labelled reading path |
+For guided study, use a textbook, review, handbook or syllabus to anchor the route. Label its source and any inferred dependencies. Ask to see the map at any time.
 
-Your **target** shapes the whole ladder, not only its length.
+1. Start from the motivating problem.
+2. Learn the terms and symbols needed now.
+3. Work through the mechanism and its assumptions.
+4. Trace an observation or argument to a claim and identify a failure mode.
+5. Explore open questions and a verified reading path when relevant.
 
-- Reading a paper: notation and formalism get more weight.
-- Judging whether a method fits your work: each part opens with phenomena and
-  worked numbers, and leans toward practice.
-- Doing it hands-on: the practice half of each part becomes a procedure.
-
-You leave with a takeaway. It holds the map with each part's state, the
-glossary, the reading path, the field's open questions, and the prerequisites
-you still haven't covered.
-
-Every step ends with a **checkpoint question set**. Usually that's four or five
-questions across foundation, principle and extension. A light step or a
-re-check gets fewer; a core step gets more. Each question comes from one
-sentence of the step just taught.
-
-If you miss the principle questions on a part, it stays `shaky`. Before anything
-that depends on it, only the points you missed are taught again.
-
-If you paste in text instead, it switches to **Decode mode**. That mode labels
-**source claim**, **background**, **inference** and **critique** separately, so
-you can see which sentence is which.
+Skip familiar steps. Emphasize notation for a paper, figures for a talk and failure conditions for a method choice. One optional question can check a consequential dependency. Saying “continue” skips the check without recording a pass. Request a full drill to practice foundation, principle and transfer.
 
 ## Map before path
 
-Before Rung 1, the agent retrieves the field's existing structure: a standard
-textbook's contents, a recent review's headings, or a syllabus. It labels that
-structure verified or from memory, unverified. It doesn't invent a curriculum.
-
-The **map** is what the field contains. The **path** is the few parts your
-session walks, one turn each. Every part is marked `new`, `taught`, `checked`,
-`shaky` or `skipped`. Dependencies the agent worked out on its own are labelled
-inferred.
-
-The map stays hidden until you say "show the map". The lessons are planned from
-it either way. At the end, the agent tells you what it didn't teach and what
-each of those parts is for.
-
-The closing takeaway carries the map. Paste it into a new session and you pick
-up where you left off. This part is manual: you save the takeaway and paste it
-back yourself. The skill remembers nothing between sessions.
+Say “give me a handoff note” for a short handoff containing the goal, stopping point, demonstrated knowledge, gap and next action. Request a full map and glossary if useful. On a personal device with Python and persistent storage, ask to enable local learning memory. Future lessons automatically recall and update a short per-topic summary, evidence and open gaps. Ask to resume, inspect, pause or forget a topic. [Storage and privacy](field-onboarding/references/learning-memory.md). Without memory, paste the note to resume.
 
 ## Reference discipline
 
-Every named work carries one of two labels:
-
-- **Verified**: looked up in this session, with DOI, arXiv ID, or
-  journal/volume/page.
-- **From memory, unverified**: believed to exist, not checked, and labelled in
-  those words.
-
-Unlabelled citations aren't allowed. When it can't verify something, the agent
-gives a search pointer you can run (venue, group, query) instead of a citation.
-It prefers three verified items to seven unverified ones.
-
-It also states its conventions. Some fields have competing sign, phase, unit or
-normalization conventions. There the agent says which one it's using and names
-the other. A reader who can't map the equation onto the paper's equation hasn't
-been onboarded.
+Every named work gets a retrieved identifier or an explicit “from memory, unverified” label. Separate source text, background, inference and critique. Verify support for a specific claim separately from the existence of a paper.
 
 ## Repository structure
 
@@ -348,7 +90,6 @@ research-field-onboarding/
 ├── AGENTS.md                   # entrypoint for repository-aware agents
 ├── CONTRIBUTING.md
 ├── LICENSE
-├── .gitignore
 ├── logo.png
 ├── docs/
 │   ├── before-after.svg        # README graphic (English)
@@ -357,6 +98,8 @@ research-field-onboarding/
 │   ├── logo-zh.png             # banner, Chinese
 │   └── logo-icon.png           # square mark, for avatars and previews
 ├── tools/
+│   ├── test_learning_memory.py
+│   ├── test_knowledge_state.py
 │   ├── make_demo.py            # regenerates the SVGs, and PNGs on demand
 │   └── make_logo.py            # regenerates the logo files
 └── field-onboarding/
@@ -364,6 +107,7 @@ research-field-onboarding/
     ├── agents/
     │   └── openai.yaml
     ├── scripts/
+    │   ├── learning_memory.py  # opt-in local study memory
     │   └── knowledge_state.py  # optional invisible session-state helper
     └── references/
         ├── examples.md         # positive and negative behavioral examples
@@ -374,6 +118,7 @@ research-field-onboarding/
         ├── citations.md        # the verified / unverified rule
         ├── checkpoints.md      # question sets: layers, sizing, grading
         ├── decode-mode.md      # handling supplied text
+        ├── learning-memory.md  # storage, evidence and controls
         ├── state-runtime.md    # capability gate and internal state workflow
         ├── anti-patterns.md    # ways this has failed
         └── search-recipes.md   # open-API query templates for verification
@@ -382,6 +127,12 @@ research-field-onboarding/
 `SKILL.md` is the single source of truth. Everything else is packaging.
 
 ## Changelog
+
+### v1.11.0
+
+- Resume a topic from its goal, last step, evidence and next action. Distinguish exposure, self-reported familiarity, demonstrated understanding and open gaps. Skipping a check leaves unresolved gaps open.
+- Start with the missing step in a paper or a single worked example in guided study. Keep maps and full practice sets available on request.
+- Learning memory is off by default. It uses Python 3.10+ and local, unencrypted SQLite with no built-in cloud sync. Review, pause, resume or delete records. Teaching still works without persistent storage.
 
 ### v1.10.0
 

@@ -1,3 +1,6 @@
 interface:
-  display_name: "Field Onboarding"
-  short_description: "Step-by-step onboarding into unfamiliar research fields and papers"
+  display_name: "Field Onboarding · 科研伴读"
+  short_description: "读论文、拆公式，按主题记录学习进度和知识盲区，跨会话接着学"
+  default_prompt: "用 $field-onboarding 帮我看懂这段论文，先从我卡住的地方讲起。"
+policy:
+  allow_implicit_invocation: true
