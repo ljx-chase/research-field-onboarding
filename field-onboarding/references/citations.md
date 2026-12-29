@@ -15,7 +15,7 @@ Every specific paper, review, book, or software package you name falls into
 exactly one of two buckets, and you must mark which:
 
 - **Verified.** You looked it up in this session and confirmed it exists. Give
-  something checkable: DOI, arXiv ID, or journal, volume, and page.
+  something checkable: a verified publisher URL, DOI, arXiv ID, or journal, volume, and page. Confirm the relevant passage separately before citing a claim. Refer to a user-supplied excerpt by its own locator without implying independent verification.
 - **From memory, unverified.** You believe it exists but have not checked. Say
   exactly that, next to the item.
 
@@ -32,4 +32,3 @@ can execute is worth more than a citation they cannot trust.
 
 Never attach a DOI or arXiv ID you did not retrieve. A fabricated identifier is
 worse than no identifier, because it looks checked.
-

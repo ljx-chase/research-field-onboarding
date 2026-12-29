@@ -23,9 +23,9 @@ the installed skill directory. Treat it as session data. Do not persist it
 across sessions, copy it elsewhere, or commit it unless the user explicitly
 asks to save their learning record.
 
-The helper never carries the field map between sessions; the closing artifact
-does, when the user pastes it back. On a pasted map, initialize a fresh state,
-record the map, and restore each node with `mark`.
+Durable summaries use `learning_memory.py` separately. Never copy the runtime file into long-term memory. For a full pasted map,
+restore nodes in dependency order. Leave new nodes queued and use `mark` for
+other states. Keep partial notes conversational. Do not guess missing metadata.
 
 ## Agent workflow
 
@@ -34,7 +34,7 @@ After Step 0:
 1. Initialize a session with the target, target artifact, language, selected
    explanation style, and technical register.
 2. Set the field status.
-3. Add the three or four calibrated prerequisites in dependency order. Use stable,
+3. Add only explicitly self-reported prerequisites in dependency order. Use stable,
    lowercase concept IDs.
 4. Record the field map, whether or not the user chose to see it: `set-map`
    with its source and label, `add --on-map`
@@ -47,7 +47,7 @@ After Step 0:
 6. Teach and checkpoint as required by the main skill.
 7. Judge the scientific answer yourself, then record `pass`, `partial`, or
    `fail`. Code routes the result; it does not judge scientific correctness.
-   If the user skipped the checkpoint, `mark --as taught` instead.
+   If a first check is skipped, use `mark --as taught`. Preserve earlier failures. If the learner chooses a shortcut past an unresolved dependency, keep its caveat in the chat and continue conversationally when the helper blocks the requested route.
 8. Ask for `next` again. At the end, read `summary` to prepare the closing
    artifact; its `map_states` gives every node's state.
 

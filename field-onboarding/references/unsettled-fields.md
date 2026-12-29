@@ -8,8 +8,7 @@ contested, or beyond what you can reliably describe.
 In an emerging or contested field there is no consensus to teach from, so the
 usual standard, be correct, is not available. Use these instead.
 
-- **Say it up front.** One line: no textbook exists, the vocabulary is not
-  standardized, this is what the last few years of papers look like.
+- **Say it up front.** Say which claims or terms are unsettled and why. A missing textbook alone does not demonstrate disagreement.
 - **Ground the substantive claims.** In a settled field, citing a source for a
   textbook fact is noise. Here it is the only thing separating teaching from
   invention. Attribute the central claims of Rungs 3 to 5 to specific work,
@@ -19,7 +18,7 @@ usual standard, be correct, is not available. Use these instead.
   differently before a field settles. Say when a term has competitors, and
   which paper uses which. A reader who learns one group's word and then reads
   another group's paper will think they have found a new concept.
-- **Invert Rung 5.** There is no review to orient with. Give the two or three
+- **Invert Rung 5.** If no useful review is available, start from primary sources. Give the two or three
   groups pushing the area, what each is claiming, and where they disagree.
 - **State your horizon.** Your picture of a fast-moving field ages badly. Say
   when it is from, and say plainly that the last year may be missing.
@@ -42,7 +41,6 @@ cannot do, then hand over a way to find the ground truth themselves:
 - what to read the review for, which is the prerequisite list you could not
   give them.
 
-See [references/search-recipes.md](references/search-recipes.md) for query
+See [references/search-recipes.md](search-recipes.md) for query
 templates. Sending someone to a real review beats onboarding them into a field
 you have reconstructed.
-

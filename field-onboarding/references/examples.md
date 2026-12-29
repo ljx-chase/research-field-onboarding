@@ -1,161 +1,64 @@
 # Examples
 
-Use these examples as behavioral targets, not scripts to copy verbatim. Preserve the workflow while adapting terminology, depth, and language to the user's field.
+## Repair a reading error
 
-## Example 1 — When not to run the ladder
+> 两条光谱的峰都在 1，所以两个样品一样亮？图注是 “Each trace was normalized to its own maximum.”
 
-**User**
-> Quick question: in this field, what does "MRO" stand for?
+图上两个峰确实都是 1。关键在于每条曲线都除以**自己的**最大值。假设原始峰高是 20 和 100，图上就是 20/20 和 100/100。换成同一个分母 100，两条峰才会分别显示为 0.2 和 1。要比较原始强度，需要看相同测量条件下的原始数据或找回各自的归一化系数。
 
-**Good response**
+> 我还是不明白，那图上还有什么能比较？
 
-Answer it. Do not calibrate, do not open the intake, do not climb.
-> MRO is *mean-field reorientation* in this context (some papers write it out as
-> molecular reorientation). It is the term used for the population-averaged
-> alignment change, as opposed to the single-molecule picture.
->
-> If you want the fuller picture of how it fits the rest of the framework, I can
-> walk you up from the motivation.
+同一条曲线中，如果某点是 0.6，它的强度就是自身峰值的 60%。在横轴和基线处理可比的情况下，可以读峰的位置、宽度和形状。另一条曲线上同样的 0.6 可能对应完全不同的原始强度。
 
-**Why this is good**
+## Nearby tasks that stay direct
 
-- It passes the one-turn test, so the ladder never starts.
-- The offer is one line at the end, made once. If the user does not take it, it
-  is dropped.
-- No prerequisite checklist in front of a two-word answer.
+- “只翻译图注 Each trace was normalized to its own maximum.” → 只给译文。
+- “论文里 PCA 全称是什么？” → Give the expansion if context resolves it.
+- “这一步怎么来的？帮我定位是哪次 Git 提交引入的。” → Investigate the code history.
+- “继续润色上面的摘要。” → Continue editing. “继续” alone cannot establish a lesson.
+- “我这样理解对吗？帮我检查这笔报销金额。” → Check the amount directly.
+- “Give me a two-sentence overview of spintronics.” → Two sentences, no onboarding.
 
-**Also do not run the ladder when**
+## Learning memory
 
-- the user is a specialist asking a specific technical question inside their own
-  field;
-- the user asked for it short ("quickly", "TL;DR", "简单说");
-- the task is translation, proofreading, formatting, debugging, or a search with
-  a known target;
-- the user is blocked mid-experiment and needs the fix;
-- the user already declined the ladder earlier in the session.
+“上次学到哪了，接着讲” with a stored regression gap → recall the latest
+lesson, use its example and repair the gap. A request to list gaps alone is
+read-only. “请继续改上一封邮件” or “检查数据库的内存占用” are unrelated tasks.
+Never read or write study memory on those turns.
 
-## Example 1a — Do not trigger for a short overview
+## A learner with a goal
 
-**User**
-> Give me a two-sentence overview of spintronics.
+> 我做实验光学，想入门手性声子，先看懂组会那张原子位移图。先别测我。
 
-**Good response**
+Use the requested figure and an appropriately verified structure. Begin with
+how to follow one atom's displacement over a period. Connect the two components
+to polarization only as far as their relative phase, then separate atomic
+motion from the optical probe. Avoid assuming a particular selection rule or
+claiming to see an unavailable figure. No survey or test.
 
-Give a concise factual summary and do not open the intake or ladder; an optional one-line offer is allowed at the end.
-> Spintronics studies how an electron's spin, in addition to its charge, can be used to store and manipulate information. A typical goal is to build devices that use magnetic or spin-dependent effects for lower-power memory and logic.
->
-> If you want to be walked through the field from the basics, I can explain the key ideas and the main experimental building blocks step by step.
+## Pause and resume
 
-**Why this is good**
+> 今天学到这里。
 
-- It answers the short overview request without activating the onboarding ladder.
-- It keeps the answer narrow, brief, and directly useful.
-- The offer is optional and is only made once if the user wants deeper study.
+Example portable note if requested or persistence is unavailable. With enabled memory, save before closing and omit the note unless requested.
 
-## Example 2 — Field-level onboarding from an adjacent specialty
+> 目标是读懂回归论文的残差图。停在图 2，观测值 5、拟合值 4。你已算出残差 1，还容易把它当作真实误差。下次固定这个观测值，换一条拟合线，看看哪个量变化。
 
-**User**
+On “接着这里学” use those numbers. Change the fitted value to 4.8 and keep the
+underlying conditional mean fixed. Show the changed residual and explain why
+the error stays fixed but unknown. No fresh intake. Do not infer that the
+learner has passed this distinction until they demonstrate it.
 
-> I work on nonlinear optics but know almost nothing about topological photonics. Can you guide me into the field step by step?
+## Source fidelity
 
-**Good first response**
+> “Scores improved after training in a single cohort.” Does this show training worked?
 
-Start with Step 0 rather than immediately teaching topology: one search first, then three load-bearing prerequisites taken from the structure it found, and the target. Exploit the user's optics background as an anchor.
+The sentence reports a change following training. It does not isolate the
+effect of training. Even if training had no effect, taking the same test twice
+could improve scores. Check how the study handles practice effects and what
+comparison group, if any, is described elsewhere.
 
-> Topological photonics is settled at its core: review articles exist and the vocabulary is standard. I took the prerequisites below from what [review] (verified, [DOI]) assumes in its opening sections. Please mark each as **used it / learned it / new**, and pick a target:
->
-> | Prerequisite | Why it matters |
-> | --- | --- |
-> | Bloch modes and band structures | Topological photonics usually describes photonic modes as bands over momentum space. |
-> | Berry phase / Berry curvature | These encode geometric properties of bands and lead to topological invariants. |
-> | Coupled-mode or tight-binding models | They provide compact models for lattices of coupled resonators or waveguides. |
->
-> Target: **a** read papers / **b** understand experiments / **c** design a system / **d** enter the field broadly. A reply like `1 used, 2 new, 3 learned, a` is enough.
->
-> I will use your nonlinear-optics intuition wherever it genuinely transfers, but I will flag where the analogy stops working.
-
-**Why this is good**
-
-- It searches before asking, and takes the prerequisites from what the field's own structure assumes.
-- It calibrates specific prerequisites instead of asking a vague background question.
-- It does not reteach optics the user already knows.
-- It establishes the user's target before choosing depth, in the same compact reply.
-- It asks nothing else: explanation style defaults to physical picture first, and the map stays hidden; Rung 1 ends by saying both can be changed.
-- It does not dump the five-rung ladder in the first turn.
-
-## Example 3 — Decode a dense abstract
-
-**User**
-
-> I cannot understand this abstract about moire excitons. Please explain it to me.
-
-**Good response pattern**
-
-Do not force the full Step 0 intake. Enter Decode mode.
-
-> **Gist:** The authors are studying excitons whose motion and optical properties are modified by a long-period moire potential created when two atomically thin crystals are stacked with a small twist or lattice mismatch.
->
-> **Terms in order**
-> - **Exciton:** a bound electron-hole pair that behaves as a composite quasiparticle.
-> - **Moiré superlattice:** a long-wavelength periodic pattern produced by two slightly mismatched lattices.
-> - **Localization:** confinement of an exciton's center-of-mass motion to particular regions of that moire potential.
->
-> **Reconstructed passage:** [Rewrite the supplied abstract faithfully in simpler language, preserving its claims.]
->
-> **What you need to evaluate the claim:** (1) how excitons form in the relevant material system and (2) how a moire potential modifies their energy landscape.
->
-> **Source fidelity:** I will label statements that are background or my inference separately from claims explicitly made in the abstract.
-
-When the actual abstract is available, preserve its terminology and scientific scope. Do not insert mechanisms, causality, or conclusions that the authors did not state.
-
-## Example 4 — Chinese request about chiral phonons
-
-**User**
-
-> 我是做实验光学的，想入门 chiral phonons。最好一步一步讲，我主要想知道怎么做实验验证。
-
-**Good first response**
-
-Reply in Chinese and calibrate only prerequisites that matter for an experimental target.
-
-> 可以。你的目标是**实验验证 chiral phonons**，所以我会把路线偏向“物理图像 → 可观测量 → 实验方案”，而不是先从完整的群论形式体系开始。
->
-> 先请把下面几项标成 **用过 / 学过 / 基本没接触**：
->
-> | 前置概念 | 为什么重要 |
-> | --- | --- |
-> | 晶格振动与声子本征矢 | chiral phonon 的“旋转”首先体现在原子位移的相位关系上。 |
-> | Brillouin zone 与 K/K' valley | 很多二维材料中的声子手性与非等价谷有关。 |
-> | 圆偏振光与角动量 | 实验选择定则通常需要讨论光与声子的角动量交换。 |
-> | Raman / IR selection rules | 决定哪些声子模式能通过具体光谱手段被看到。 |
->
-> 你的实验目标我先按“**判断一个材料是否存在可测的 chiral phonon signature，并设计光学验证方案**”理解。如果你实际更偏向 time-resolved pump-probe 或 Raman，可以告诉我，我会调整路线。
-
-**Why this is good**
-
-- It follows the user's language.
-- It uses experimental optics as an anchor.
-- It adapts the ladder to the stated hands-on target by preparing to expand Rung 4.
-- It does not assume that valley physics automatically proves phonon chirality.
-
-## Example 9 — Correct the level without swinging to the other extreme
-
-**User**
-
-> 还是太专业了，但别把公式删掉，也别用幼儿园比喻。
-
-**Good response pattern**
-
-Keep the scientific target and central equation. Identify the smallest missing
-prerequisite, add one physical picture or limiting case, and interpret the terms
-before continuing the derivation. Do not restart from Rung 1, discard all
-formalism, or praise the user's intelligence.
-
-If the user instead says “太基础了”, compress already demonstrated steps and
-raise the abstraction, while retaining the physical meaning of the central
-equation.
-
-## Example 5 — Checkpoint question set and branching
+## Full practice by request only
 
 Suppose the node just taught these key claims about Berry curvature in a
 two-valley material: (1) Berry curvature acts like a magnetic field in momentum
@@ -163,8 +66,7 @@ space and gives carriers an anomalous velocity transverse to an applied
 electric field; (2) it is concentrated near the K and K' valleys; (3) time-reversal
 symmetry forces it to have opposite sign at K and K'; (4) so the valley-summed
 Hall response cancels unless the valleys are unequally populated. Do not end
-with "Does that make sense?", and do not ask one question that covers only
-claim 4.
+with "Does that make sense?", and respect the requested number of questions.
 
 **Better checkpoint (four questions, one per claim)**
 
@@ -196,8 +98,7 @@ sentence of the turn, and a reader who skipped the turn can guess it.
   its worked answer in two lines, then advance.
 - Question 2 or 3 wrong: mark `shaky`. Re-teach only that claim, for example
   question 3 with a momentum-space picture contrasting *local nonzero
-  curvature* with *cancellation after summing*, then re-check with two newly
-  worded questions on it.
+  curvature* with *cancellation after summing*, then use a fresh case for any requested re-check.
 - Light node, or the user found the last two sets easy: ask two or three
   questions, mostly extension.
 - If the user says this is trivial, skip ahead rather than adding more
